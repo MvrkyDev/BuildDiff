@@ -14,7 +14,13 @@ Choose two Roblox saves to see what changed. Search by object path, property nam
 2. Keep the terminal window open while you work. If the browser doesn’t open, copy the address from the terminal.
 3. Click **Quit BuildDiff** when you’re done. Closing the tab alone leaves the app running.
 
-This beta is unsigned. You can compare the download with [SHA256SUMS.txt](https://github.com/MvrkyDev/BuildDiff/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) by running `Get-FileHash .\BuildDiff.exe` in PowerShell from your download folder.
+## Signature and checksums
+
+The Windows EXE is signed with the **self-signed mvrkydev certificate** also used for Lumen. It has no public certificate authority backing, so Windows may still warn about the publisher. You can check the file without installing the certificate or changing your trust settings.
+
+Certificate fingerprint (SHA-256) · `353DEEF1CB72949AD67140547FFEECDF05E0FFB63DAF9AFEF495AA5CC7D85C1D`
+
+The signed EXE replaces the original unsigned download for this beta. The app code is unchanged. Signing changes the file hash. You can compare the download with [SHA256SUMS.txt](https://github.com/MvrkyDev/BuildDiff/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) by running `Get-FileHash .\BuildDiff.exe` in PowerShell from your download folder.
 
 The interface runs on this computer. There’s no sign-in or telemetry.
 
@@ -33,22 +39,6 @@ The reader understands strings, booleans, 32-bit integers and floats, enum numbe
 Use binary `.rbxl` or `.rbxm` files up to 128 MiB each. Save size, decompression and memory limits can affect larger projects.
 
 Format reference · [rbx-dom binary format notes](https://github.com/rojo-rbx/rbx-dom/blob/master/docs/binary.md). Independent project, unaffiliated with Roblox.
-
-## Building the Windows app
-
-Developers need Windows x64, Python 3.11 or newer and the official Node.js 26.15.1 Windows x64 ZIP. Verify the ZIP against the official checksums and extract it. Pass the full path to that copy of node.exe to the build script.
-
-```powershell
-python build.py "C:\Tools\node-v26.15.1-win-x64\node.exe"
-```
-
-The executable in **build** includes the UI, worker, runtime and licences. No extra files are needed at runtime. To test it, set TEST_EXE to its full path before running the browser test. The test launches the app in an empty folder with only the Windows system directory on PATH.
-
-## Examples
-
-The example compares two versions of a fictional harbour scene.
-
-Review added and removed objects alongside changed properties.
 
 ![Review added and removed objects alongside changed properties.](docs/example.png)
 
