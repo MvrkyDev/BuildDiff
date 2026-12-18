@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuildDiff</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><main><header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14m-5-4 5 4-5 4 M19 18H5l5 4m-5-4 5-4"/></svg>BuildDiff<span class="beta">Beta</span><span class="local">Runs locally</span></header>
+<small>Build comparison</small><h1>What changed between saves?</h1><p>Compare two Roblox builds by object path, script content and property data.</p>
+<section><form id="form"><div class="row"><label>Earlier build<input id="before" type="file" accept=".rbxl,.rbxm" ></label>
+<label>Later build<input id="after" type="file" accept=".rbxl,.rbxm" ></label></div><p class="hint">Pick the older save first. Both files stay on this computer.</p><div class="actions"><button id="run">Compare builds →</button><span id="status" role="status"></span></div></form></section>
+<section id="result"></section><footer>The comparison skips file metadata. No source code is included in the download.</footer>
+<div class="actions"><a href="license" target="_blank" rel="noreferrer">MIT licence</a><a href="licences" target="_blank" rel="noreferrer">Runtime licences</a><button type="button" id="quit">Quit BuildDiff</button></div></main></body></html>
